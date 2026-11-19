@@ -1,6 +1,7 @@
 . ./common.sh
 
-read -p "Enter redis version(default: 7.2.17): " REDIS_VERSION
+read -p "Enter redis version(default: 7.2.17): " INPUT_VERSION
+REDIS_VERSION="${INPUT_VERSION:-7.2.17}"
 
 INSTALL_DIR="/www/server"
 SRC_DIR="$ROOT/src"
