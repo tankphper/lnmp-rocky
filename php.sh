@@ -92,6 +92,7 @@ function install_php {
     sed -i "s@^display_errors =.*@display_errors = Off@" "$INSTALL_DIR/$PHP_DIR/etc/php.ini"
     sed -i "s@^log_errors =.*@log_errors = On@" "$INSTALL_DIR/$PHP_DIR/etc/php.ini"
     sed -i "s@^;error_log = php_errors.log.*@error_log = /www/logs/php/php.error.log@" "$INSTALL_DIR/$PHP_DIR/etc/php.ini"
+    sed -i "s@^;*disable_functions\s*=.*@disable_functions = passthru,exec,system,chroot,chgrp,chown,shell_exec,proc_open,proc_get_status,popen,ini_alter,ini_restore,dl,openlog,syslog,readlink,symlink,popepassthru,stream_socket_server,fsocket,imap_open,mail@" "$INSTALL_DIR/$PHP_DIR/etc/php.ini"
 
     # 复制并初始化 php-fpm 基础配置
     cp -f "$INSTALL_DIR/$PHP_DIR/etc/php-fpm.conf.default" "$INSTALL_DIR/$PHP_DIR/etc/php-fpm.conf"
